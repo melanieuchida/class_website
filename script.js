@@ -8,10 +8,15 @@ const SITE_NAME = "Melanie Uchida";
 
 const PAGES = [
   { title: "Accountability", file: "accountability.html", icon: "🎯", blurb: "What it means to own your actions and follow through." },
+  { title: "Environment", file: "environment.html", icon: "🏫", blurb: "Classroom culture, layout, organization, routines, and transitions." },
   // { title: "Your Next Page", file: "next-page.html", icon: "📘", blurb: "A short description of the page." },
 ];
 
-const here = location.pathname.split("/").pop() || "index.html";
+// Folder where script.js lives (the site root), so links work from any subfolder
+const ROOT = new URL(".", document.currentScript.src).href;
+const toUrl = (file) => new URL(file, ROOT).href;
+const clean = (u) => u.split(/[?#]/)[0].replace(/index\.html$/, "");
+const isHere = (file) => clean(toUrl(file)) === clean(location.href);
 
 /* ---------- Navigation ---------- */
 function buildNav() {
@@ -20,7 +25,7 @@ function buildNav() {
 
   const items = [{ title: "Home", file: "index.html" }, ...PAGES];
   links.innerHTML = items
-    .map((p) => `<a href="${p.file}" class="${p.file === here ? "active" : ""}">${p.title}</a>`)
+    .map((p) => `<a href="${toUrl(p.file)}" class="${isHere(p.file) ? "active" : ""}">${p.title}</a>`)
     .join("");
 
   const menuBtn = document.getElementById("menu-btn");
@@ -37,7 +42,7 @@ function buildCards() {
 
   const cards = PAGES.map(
     (p) => `
-    <a class="card reveal" href="${p.file}">
+    <a class="card reveal" href="${toUrl(p.file)}">
       <div class="tag">${p.icon}</div>
       <h3>${p.title}</h3>
       <p>${p.blurb}</p>
@@ -92,6 +97,36 @@ function setupAccordions() {
   });
 }
 
+/* Keep open accordion panels the right height when the window is resized */
+window.addEventListener("resize", () => {
+  document.querySelectorAll(".acc-item.open .acc-panel").forEach((p) => {
+    p.style.maxHeight = p.scrollHeight + "px";
+  });
+});
+
+/* ---------- Side navigation highlight (long pages) ---------- */
+function setupToc() {
+  const links = [...document.querySelectorAll(".toc a")];
+  if (!links.length || !("IntersectionObserver" in window)) return;
+
+  const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const link = byId.get(e.target.id);
+      if (!link) return;
+      links.forEach((l) => l.classList.remove("active"));
+      link.classList.add("active");
+      const bar = link.parentElement; // scrolls sideways on phones
+      bar.scrollTo({ left: link.offsetLeft - bar.clientWidth / 2 + link.clientWidth / 2, behavior: "smooth" });
+    }),
+    { rootMargin: "-20% 0px -70% 0px" }
+  );
+
+  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+}
+
 /* ---------- Scroll reveal ---------- */
 function setupReveal() {
   const els = document.querySelectorAll(".reveal");
@@ -119,6 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
   buildCards();
   setupTheme();
   setupAccordions();
+  setupToc();
   setupReveal();
   setupFooter();
 });
