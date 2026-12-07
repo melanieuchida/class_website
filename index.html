@@ -1,11 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melanie Uchida | Class Assignment</title>
+  <meta name="description" content="Melanie Uchida class assignment website.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    Hello
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Melanie <span>Uchida</span></a>
+      <nav id="nav-links" class="nav-links" aria-label="Main"></nav>
+      <div style="display:flex; gap:8px;">
+        <button id="theme-btn" class="icon-btn" aria-label="Toggle dark and light mode">🌙</button>
+        <button id="menu-btn" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow reveal">Welcome</p>
+        <h1 class="reveal">
+          Melanie Uchida
+          <span class="grad">Class Assignment</span>
+        </h1>
+        <p class="lead reveal">A collection of pages exploring the topics from this course. Pick a page below to get started.</p>
+        <div class="hero-actions reveal">
+          <a class="btn primary" href="#pages">Explore the pages</a>
+          <a class="btn ghost" href="accountability.html">Start with Accountability</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="pages">
+      <div class="container">
+        <h2 class="section-title reveal">Pages</h2>
+        <p class="section-sub reveal">Everything in this assignment, in one place.</p>
+        <div class="grid" id="page-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year">2026</span> Melanie Uchida &middot; Class Assignment</div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
