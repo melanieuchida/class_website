@@ -9,6 +9,7 @@ const SITE_NAME = "Melanie Uchida";
 const PAGES = [
   { title: "Accountability", file: "accountability.html", icon: "🎯", blurb: "What it means to own your actions and follow through." },
   { title: "Environment", file: "environment.html", icon: "🏫", blurb: "Classroom culture, layout, organization, routines, and transitions." },
+  { title: "Relationships", file: "relationships.html", icon: "🤝", blurb: "Building relationships with students, between students, and with families." },
   // { title: "Your Next Page", file: "next-page.html", icon: "📘", blurb: "A short description of the page." },
 ];
 
@@ -127,6 +128,25 @@ function setupToc() {
   byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
+/* ---------- SEL area filter (Relationships page) ---------- */
+function setupSelFilter() {
+  const buttons = [...document.querySelectorAll(".sel-filter button")];
+  if (!buttons.length) return;
+  const cards = [...document.querySelectorAll(".card[data-sel], .card.reveal:not(.res)")]
+    .filter((c) => c.closest("#teacher-student, #student-student, #teacher-family"));
+
+  buttons.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const area = btn.dataset.area;
+      buttons.forEach((b) => b.classList.toggle("active", b === btn));
+      cards.forEach((c) => {
+        const tags = (c.dataset.sel || "").split(" ");
+        c.classList.toggle("dim", area !== "all" && !tags.includes(area));
+      });
+    })
+  );
+}
+
 /* ---------- Scroll reveal ---------- */
 function setupReveal() {
   const els = document.querySelectorAll(".reveal");
@@ -155,6 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupTheme();
   setupAccordions();
   setupToc();
+  setupSelFilter();
   setupReveal();
   setupFooter();
 });
