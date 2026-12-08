@@ -471,3 +471,9 @@ a.card:hover { transform: translateY(-6px); border-color: var(--accent); }
 
 /* Dimmed cards when an SEL filter is active (keep last so it wins) */
 .card.dim { opacity: 0.22; transform: none; }
+
+/* Bold lead-ins and nested lists inside cards */
+.card strong { color: var(--text); }
+.sub-list { margin: 14px 0 0; padding-left: 20px; color: var(--muted); font-size: 0.95rem; }
+.sub-list li { margin-bottom: 8px; }
+.sub-list li:last-child { margin-bottom: 0; }

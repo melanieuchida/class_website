@@ -10,6 +10,7 @@ const PAGES = [
   { title: "Accountability", file: "accountability.html", icon: "🎯", blurb: "What it means to own your actions and follow through." },
   { title: "Environment", file: "environment.html", icon: "🏫", blurb: "Classroom culture, layout, organization, routines, and transitions." },
   { title: "Relationships", file: "relationships.html", icon: "🤝", blurb: "Building relationships with students, between students, and with families." },
+  { title: "Teaching in the Savior's Way", nav: "Savior's Way", file: "saviors-way.html", icon: "✨", blurb: "Emulating the Savior's characteristics in teaching." },
   // { title: "Your Next Page", file: "next-page.html", icon: "📘", blurb: "A short description of the page." },
 ];
 
@@ -26,7 +27,7 @@ function buildNav() {
 
   const items = [{ title: "Home", file: "index.html" }, ...PAGES];
   links.innerHTML = items
-    .map((p) => `<a href="${toUrl(p.file)}" class="${isHere(p.file) ? "active" : ""}">${p.title}</a>`)
+    .map((p) => `<a href="${toUrl(p.file)}" class="${isHere(p.file) ? "active" : ""}">${p.nav || p.title}</a>`)
     .join("");
 
   const menuBtn = document.getElementById("menu-btn");
@@ -50,13 +51,6 @@ function buildCards() {
       <span class="go">Open page &rarr;</span>
     </a>`
   );
-
-  cards.push(`
-    <div class="card soon reveal">
-      <div class="tag">➕</div>
-      <h3>More coming soon</h3>
-      <p>New pages will show up here automatically.</p>
-    </div>`);
 
   grid.innerHTML = cards.join("");
 }
